@@ -1,0 +1,10 @@
+{
+   "app_description": {
+      "description": "The description of the application",
+      "message": "Free VPN trusted by 10M+ users. Hide your IP, browse privately, Block Ads & Trackers - Kill Switch, No-logs, Search history clear"
+   },
+   "app_name": {
+      "description": "The name of the application",
+      "message": "Free VPN for Chrome & Ad blocker - Planet VPN"
+   }
+}

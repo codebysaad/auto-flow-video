@@ -1,0 +1,10 @@
+{
+   "app_description": {
+      "description": "La descripció de l'aplicació",
+      "message": "Accedeix a qualsevol lloc web, fes streaming sense límits i mantén-te segur - VPN ràpid i gratuït"
+   },
+   "app_name": {
+      "description": "El nom de l'aplicació",
+      "message": "VPN gratuïta per a Chrome i bloquejador d'anuncis - Planet VPN"
+   }
+}

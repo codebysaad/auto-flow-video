@@ -1,0 +1,423 @@
+{
+  "inspectedAt": "2026-12-08T06:59:27.677Z",
+  "url": "https://flow.google.com/u/1/project/e15dc8d8-b3ff-4799-a4d3-785546f53656",
+  "title": "Google Flow - Des 08 - 13:56",
+  "totalElements": 23,
+  "elements": [
+    {
+      "tag": "button",
+      "role": "",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Beranda",
+      "placeholder": "",
+      "text": "home",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Beranda\"]",
+      "rect": {
+        "x": 20,
+        "y": 18,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "tag": "input",
+      "role": "",
+      "type": "text",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Teks yang dapat diedit",
+      "placeholder": "",
+      "text": "",
+      "contentEditable": false,
+      "bestSelector": "input[aria-label=\"Teks yang dapat diedit\"]",
+      "rect": {
+        "x": 68,
+        "y": 25,
+        "width": 184,
+        "height": 26
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Opsi lainnya untuk project",
+      "placeholder": "",
+      "text": "more_vert",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Opsi lainnya untuk project\"]",
+      "rect": {
+        "x": 252,
+        "y": 18,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Telusuri",
+      "placeholder": "",
+      "text": "search",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Telusuri\"]",
+      "rect": {
+        "x": 430,
+        "y": 21,
+        "width": 34,
+        "height": 34
+      }
+    },
+    {
+      "tag": "input",
+      "role": "",
+      "type": "text",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Telusuri",
+      "placeholder": "",
+      "text": "",
+      "contentEditable": false,
+      "bestSelector": "input[aria-label=\"Telusuri\"]",
+      "rect": {
+        "x": 470,
+        "y": 25,
+        "width": 382,
+        "height": 26
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Opsi pemfilteran dan pengurutan",
+      "placeholder": "",
+      "text": "filter_list",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Opsi pemfilteran dan pengurutan\"]",
+      "rect": {
+        "x": 864,
+        "y": 18,
+        "width": 42,
+        "height": 40
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Menu tambahkan media",
+      "placeholder": "",
+      "text": "add",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Menu tambahkan media\"]",
+      "rect": {
+        "x": 1066,
+        "y": 18,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Bantuan produk",
+      "placeholder": "",
+      "text": "help",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Bantuan produk\"]",
+      "rect": {
+        "x": 1112,
+        "y": 18,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Setelan",
+      "placeholder": "",
+      "text": "settings_2",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Setelan\"]",
+      "rect": {
+        "x": 1158,
+        "y": 18,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Opsi lainnya",
+      "placeholder": "",
+      "text": "more_vert",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Opsi lainnya\"]",
+      "rect": {
+        "x": 1204,
+        "y": 18,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Detail akun",
+      "placeholder": "",
+      "text": "",
+      "contentEditable": false,
+      "bestSelector": "div[aria-label=\"Detail akun\"]",
+      "rect": {
+        "x": 1256,
+        "y": 10,
+        "width": 56,
+        "height": 56
+      }
+    },
+    {
+      "tag": "a",
+      "role": "button",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Akun Google: Mr Fauzi  \n(official.anakmenara@gmail.com), Langganan Google",
+      "placeholder": "",
+      "text": "",
+      "contentEditable": false,
+      "bestSelector": "a[aria-label=\"Akun Google: Mr Fauzi  \n(official.anakmenara@gmail.com), Langganan Google\"]",
+      "rect": {
+        "x": 1264,
+        "y": 18,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "button",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "",
+      "placeholder": "",
+      "text": "dashboard Semua media",
+      "contentEditable": false,
+      "bestSelector": "button:has-text(\"dashboard Semua media\")",
+      "rect": {
+        "x": 16,
+        "y": 76,
+        "width": 215,
+        "height": 48
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "button",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "",
+      "placeholder": "",
+      "text": "accessibility_new Karakter",
+      "contentEditable": false,
+      "bestSelector": "button:has-text(\"accessibility_new Karakter\")",
+      "rect": {
+        "x": 16,
+        "y": 129,
+        "width": 215,
+        "height": 48
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "button",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "",
+      "placeholder": "",
+      "text": "movie Adegan",
+      "contentEditable": false,
+      "bestSelector": "button:has-text(\"movie Adegan\")",
+      "rect": {
+        "x": 16,
+        "y": 182,
+        "width": 215,
+        "height": 48
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Buat koleksi",
+      "placeholder": "",
+      "text": "add",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Buat koleksi\"]",
+      "rect": {
+        "x": 189,
+        "y": 254,
+        "width": 34,
+        "height": 34
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "button",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Buat alat",
+      "placeholder": "",
+      "text": "add",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Buat alat\"]",
+      "rect": {
+        "x": 189,
+        "y": 319,
+        "width": 34,
+        "height": 34
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "button",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "",
+      "placeholder": "",
+      "text": "left_panel_close Ciutkan",
+      "contentEditable": false,
+      "bestSelector": "button:has-text(\"left_panel_close Ciutkan\")",
+      "rect": {
+        "x": 16,
+        "y": 669,
+        "width": 215,
+        "height": 48
+      }
+    },
+    {
+      "tag": "div",
+      "role": "textbox",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Apa yang ingin Anda buat?",
+      "placeholder": "",
+      "text": "",
+      "contentEditable": true,
+      "bestSelector": "div[aria-label=\"Apa yang ingin Anda buat?\"]",
+      "rect": {
+        "x": 387,
+        "y": 695,
+        "width": 328,
+        "height": 20
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "button",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Tambahkan bahan ke kotak perintah",
+      "placeholder": "",
+      "text": "add",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Tambahkan bahan ke kotak perintah\"]",
+      "rect": {
+        "x": 343,
+        "y": 689,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Pemicu setelan",
+      "placeholder": "",
+      "text": "Video · 720p · 14 dtk crop_16_9 x1",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Pemicu setelan\"]",
+      "rect": {
+        "x": 731,
+        "y": 689,
+        "width": 166,
+        "height": 32
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "button",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Agen Flow",
+      "placeholder": "",
+      "text": "spark_off",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Agen Flow\"]",
+      "rect": {
+        "x": 901,
+        "y": 690,
+        "width": 48,
+        "height": 30
+      }
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "type": "submit",
+      "id": "",
+      "testId": "",
+      "ariaLabel": "Mulai pembuatan",
+      "placeholder": "",
+      "text": "arrow_forward",
+      "contentEditable": false,
+      "bestSelector": "button[aria-label=\"Mulai pembuatan\"]",
+      "rect": {
+        "x": 953,
+        "y": 689,
+        "width": 32,
+        "height": 32
+      }
+    }
+  ],
+  "screenshotUrl": "/api/inspect-screenshot?t=1796713167677"
+}

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Flow Director Studio — Batch Video Automation untuk Google Flow</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark" aria-hidden="true">🎬</div>
+      <div>
+        <h1>Flow Director Studio</h1>
+        <p class="subtitle">Otomatisasi Render Scene-by-Scene • Unduh &amp; Rename Berurutan • Estafet Last Frame (FFmpeg)</p>
+      </div>
+    </div>
+    <div class="status-pills" aria-live="polite">
+      <span id="pill-browser" class="pill pill-muted">Chrome: Belum Dibuka</span>
+      <span id="pill-ffmpeg" class="pill pill-muted">FFmpeg: Memeriksa...</span>
+      <span id="pill-token" class="pill pill-accent">1 Video / Scene (Hemat Token)</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Banner Jeda / Verifikasi Manual / Revisi Prompt -->
+    <section id="pause-banner" class="alert-banner" hidden aria-live="assertive">
+      <div>
+        <strong>⏸️ Antrean Dijeda:</strong>
+        <span id="pause-reason">Menunggu konfirmasi sutradara.</span>
+      </div>
+      <div class="alert-actions">
+        <button type="button" id="btn-edit-failed" class="btn btn-secondary" hidden>✏️ Edit Prompt Shot Ini</button>
+        <button type="button" id="btn-resume-banner" class="btn btn-primary">▶️ Coba Lagi / Lanjutkan</button>
+        <button type="button" id="btn-skip-banner" class="btn btn-ghost">⏭️ Lewati Shot Ini</button>
+        <button type="button" id="btn-stop-banner" class="btn btn-danger">⏹️ Hentikan</button>
+      </div>
+    </section>
+
+    <!-- Panel Langkah Kerja 1-2-3 -->
+    <section class="workflow-grid" aria-label="Langkah Utama Sutradara">
+      <article class="step-card">
+        <div class="step-badge">Langkah 1</div>
+        <h2>Buka Chrome &amp; Login</h2>
+        <p>Membuka Chrome lokal berprofil persisten agar sesi login Google Flow Anda tersimpan. Login manual, lalu buka 1 proyek Google Flow.</p>
+        <button type="button" id="btn-open-chrome" class="btn btn-secondary">🌐 Buka Chrome ke Google Flow</button>
+      </article>
+
+      <article class="step-card">
+        <div class="step-badge">Langkah 2</div>
+        <h2>Pindai UI Google Flow</h2>
+        <p>Kalibrasi letak tombol &amp; input prompt di layar proyek Google Flow Anda secara otomatis (<em>read-only</em>, <strong>0 kredit terpakai</strong>).</p>
+        <div class="btn-row">
+          <button type="button" id="btn-inspect-ui" class="btn btn-secondary">🔍 Pindai UI (0 Kredit)</button>
+          <button type="button" id="btn-open-selectors" class="btn btn-ghost">⚙️ Selector</button>
+        </div>
+      </article>
+
+      <article class="step-card step-card-primary">
+        <div class="step-badge">Langkah 3</div>
+        <h2>Jalankan Batch Render</h2>
+        <p>Render scene per scene (maks 15 dtk, 1 output), unduh &amp; rename otomatis (<code>01_...mp4</code>), plus ekstrak <em>Last Frame</em> otomatis.</p>
+        <div class="btn-row">
+          <button type="button" id="btn-start-batch" class="btn btn-primary">▶️ Mulai Render Semua</button>
+          <button type="button" id="btn-dry-run" class="btn btn-secondary" title="Mengisi prompt & uji alur tanpa klik Generate">🧪 Dry-Run (0 Kredit)</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Panel Pengaturan Proyek & Batch -->
+    <section class="panel controls-panel" aria-label="Pengaturan Proyek dan Batch">
+      <div class="project-meta">
+        <label class="field inline-field">
+          <span>Nama Proyek Film</span>
+          <input type="text" id="input-project-name" value="Pahlawan Super di Rumah Bima">
+        </label>
+        <div class="project-meta-actions">
+          <button type="button" id="btn-save-project" class="btn btn-ghost">💾 Simpan Proyek</button>
+          <button type="button" id="btn-open-output" class="btn btn-ghost">📂 Buka Folder Output</button>
+        </div>
+      </div>
+
+      <div class="flow-setup-bar" aria-label="Setup Render Google Flow Sebelum Generate">
+        <div class="flow-setup-header">
+          <strong>🎛️ Setup Render Google Flow (Otomatis Diterapkan Sebelum Generate)</strong>
+          <div class="btn-row">
+            <button type="button" id="btn-test-setup" class="btn btn-secondary btn-sm">🎛️ Tes Terapkan Setup (0 Kredit)</button>
+            <button type="button" id="btn-download-latest" class="btn btn-ghost btn-sm" title="Unduh kartu video terbaru di Flow (720p Original size) ke Shot 01 tanpa render ulang">📥 Ambil Video Terbaru (720p)</button>
+          </div>
+        </div>
+        <div class="flow-setup-grid">
+          <label class="field">
+            <span>Media</span>
+            <select id="setup-media-type">
+              <option value="Video" selected>Video</option>
+              <option value="Image">Image</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Mode Default</span>
+            <select id="setup-mode">
+              <option value="Ingredients" selected>Ingredients (Otomatis Frames saat Estafet)</option>
+              <option value="Frames">Frames</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Rasio Aspek</span>
+            <select id="setup-aspect">
+              <option value="16:9" selected>16:9 (Landscape)</option>
+              <option value="9:16">9:16 (Vertikal)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Model</span>
+            <input type="text" id="setup-model" value="Omni 1.2 Flash" list="flow-model-list">
+            <datalist id="flow-model-list">
+              <option value="Omni 1.2 Flash"></option>
+              <option value="Omni 1.2 Pro"></option>
+              <option value="Veo 3.1 - Fast"></option>
+              <option value="Veo 3.1 - Quality"></option>
+            </datalist>
+          </label>
+          <label class="field">
+            <span>Resolusi</span>
+            <select id="setup-resolution">
+              <option value="720p" selected>720p</option>
+              <option value="360p">360p</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Length (Durasi)</span>
+            <select id="setup-length-mode">
+              <option value="per-scene" selected>Otomatis sesuai durasi tiap adegan (4–15s)</option>
+              <option value="fixed">Tetap 15 Sec</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Jumlah Output</span>
+            <select id="setup-output-count">
+              <option value="x1" selected>x1 (Hemat Kredit)</option>
+              <option value="x2">x2</option>
+              <option value="x3">x3</option>
+              <option value="x4">x4</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="batch-options">
+        <label class="check-option">
+          <input type="checkbox" id="opt-skip-existing" checked>
+          <span>Lewati file MP4 yang sudah ada (Resume)</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" id="opt-auto-sanitize" checked>
+          <span>🛡️ Auto-optimasi prompt anti-filter (IP/usia)</span>
+        </label>
+        <label class="num-option">
+          <span>Auto-retry adaptasi prompt</span>
+          <input type="number" id="opt-max-retries" min="0" max="3" value="2">
+        </label>
+        <label class="num-option">
+          <span>Jika tetap gagal</span>
+          <select id="opt-on-error">
+            <option value="pause" selected>Jeda (Edit Prompt / Lewati)</option>
+            <option value="skip">Otomatis Lewati &amp; Lanjut</option>
+          </select>
+        </label>
+        <label class="num-option">
+          <span>Jeda antar scene (dtk)</span>
+          <input type="number" id="opt-cooldown" min="0" max="120" value="8">
+        </label>
+        <label class="num-option">
+          <span>Timeout render (dtk)</span>
+          <input type="number" id="opt-timeout" min="60" max="900" value="420">
+        </label>
+      </div>
+
+      <div class="progress-bar-row">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span id="progress-label" class="progress-label">0 / 0 scene selesai</span>
+        <div class="runtime-controls">
+          <button type="button" id="btn-pause" class="btn btn-ghost" disabled>⏸️ Jeda</button>
+          <button type="button" id="btn-resume" class="btn btn-ghost" disabled>▶️ Lanjut</button>
+          <button type="button" id="btn-stop" class="btn btn-danger-ghost" disabled>⏹️ Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Scene / Shot List -->
+    <section class="panel" aria-labelledby="shots-caption">
+      <div class="panel-header">
+        <div>
+          <h2 id="shots-caption">Daftar Adegan (Shot List &amp; Estafet Continuity)</h2>
+          <p class="panel-sub" id="project-summary">Memuat daftar adegan...</p>
+        </div>
+        <div class="toolbar">
+          <button type="button" id="btn-run-selected" class="btn btn-primary" disabled>▶️ Render Terpilih</button>
+          <button type="button" id="btn-sanitize-all" class="btn btn-secondary" title="Bersihkan kata pemicu filter (seperti Pixar / usia eksplisit) di semua scene">🛡️ Optimalkan Semua Prompt</button>
+          <button type="button" id="btn-add-scene" class="btn btn-secondary">➕ Tambah Scene</button>
+          <button type="button" id="btn-open-import" class="btn btn-ghost">📥 Import CSV/JSON</button>
+          <button type="button" id="btn-export-json" class="btn btn-ghost">📤 Export JSON</button>
+          <button type="button" id="btn-reset-preset" class="btn btn-ghost">🔄 Preset Bima (24 Shot)</button>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="shots-caption" class="table-wrapper">
+        <table class="shot-table">
+          <caption class="sr-only">Daftar shot film berurutan untuk Google Flow</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-check">
+                <input type="checkbox" id="check-all-scenes" aria-label="Pilih semua scene">
+              </th>
+              <th scope="col">Shot</th>
+              <th scope="col">Judul &amp; Dialog</th>
+              <th scope="col">Durasi</th>
+              <th scope="col">Sambungan</th>
+              <th scope="col">File Output</th>
+              <th scope="col">Status</th>
+              <th scope="col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="shots-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Panel Auto-Edit & Export Film Final (Remotion + FFmpeg) -->
+    <section class="panel postprod-panel" aria-labelledby="postprod-caption">
+      <div class="panel-header">
+        <div>
+          <h2 id="postprod-caption">🎞️ Auto-Edit &amp; Export Film Final (Remotion + FFmpeg 1080p)</h2>
+          <p class="panel-sub">Satukan seluruh klip berurutan + Animasi Intro/Outro (Remotion) + Subtitle Bahasa Indonesia + BGM Auto-Ducking (-14 LUFS) siap upload YouTube.</p>
+        </div>
+        <button type="button" id="btn-render-final" class="btn btn-primary">🎞️ Render Film Final (1080p)</button>
+      </div>
+
+      <div class="postprod-grid">
+        <div class="postprod-bgm-box">
+          <label class="field">
+            <span>Pilih Musik Latar (BGM Bebas Copyright — Mixkit Free License)</span>
+            <select id="postprod-bgm-select"></select>
+          </label>
+          <p id="postprod-bgm-desc" class="hint-text"></p>
+          <div class="bgm-preview-row">
+            <button type="button" id="btn-preview-bgm" class="btn btn-secondary btn-sm">🔊 Dengar Preview BGM</button>
+            <audio id="bgm-audio-player" controls preload="none"></audio>
+          </div>
+          <label class="field">
+            <span>Atau Upload BGM Sendiri (.mp3 / .wav — opsional)</span>
+            <input type="file" id="postprod-custom-bgm" accept=".mp3,.wav,.m4a,.ogg">
+          </label>
+        </div>
+
+        <div class="postprod-options-box">
+          <label class="check-option">
+            <input type="checkbox" id="pp-intro" checked>
+            <span>Animasi Pembuka / Intro Judul (Remotion)</span>
+          </label>
+          <label class="check-option">
+            <input type="checkbox" id="pp-outro" checked>
+            <span>Animasi Penutup &amp; 3 Pesan Kebaikan (Remotion)</span>
+          </label>
+          <label class="check-option">
+            <input type="checkbox" id="pp-subtitles" checked>
+            <span>Subtitle Bahasa Indonesia (Auto-Sync Suara + File .srt)</span>
+          </label>
+          <label class="check-option">
+            <input type="checkbox" id="pp-chapters" checked>
+            <span>Badge Babak Halus di Awal Setiap Babak</span>
+          </label>
+          <label class="check-option">
+            <input type="checkbox" id="pp-sfx" checked>
+            <span>SFX Transisi Halus (CC0)</span>
+          </label>
+          <label class="check-option">
+            <input type="checkbox" id="pp-autotrim" checked>
+            <span>Auto-Trim Hening Awal/Akhir Klip (FFmpeg)</span>
+          </label>
+          <label class="num-option">
+            <span>Volume BGM (Auto-Ducking saat bicara)</span>
+            <select id="pp-bgm-vol">
+              <option value="-26">Sangat Pelan (-26 dB)</option>
+              <option value="-22" selected>Pas / Seimbang (-22 dB)</option>
+              <option value="-18">Lebih Terasa (-18 dB)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="postprod-progress" class="postprod-progress" role="status" aria-live="polite" hidden>
+        <div class="postprod-progress-head">
+          <span id="postprod-progress-text">⏳ Menyiapkan render Film Final 1080p...</span>
+          <span id="postprod-progress-pct">0%</span>
+        </div>
+        <progress id="postprod-progress-el" max="100" value="0" aria-labelledby="postprod-progress-text"></progress>
+      </div>
+
+      <div id="postprod-error" class="postprod-error" role="alert" hidden>
+        <span id="postprod-error-text"></span>
+      </div>
+
+      <div id="postprod-result" class="postprod-result" role="status" aria-live="polite" hidden>
+        <div>
+          <strong>✅ Film Final Siap Upload:</strong>
+          <span id="postprod-result-meta"></span>
+        </div>
+        <div class="btn-row">
+          <a id="link-final-mp4" href="#" target="_blank" class="btn btn-primary btn-sm">▶ Putar / Unduh MP4 1080p</a>
+          <a id="link-final-srt" href="#" target="_blank" class="btn btn-secondary btn-sm">📝 Unduh Subtitle (.srt)</a>
+          <a id="link-final-thumb" href="#" target="_blank" class="btn btn-secondary btn-sm">🖼️ Lihat Thumbnail 16:9</a>
+          <a id="link-final-kit" href="#" target="_blank" class="btn btn-ghost btn-sm">📋 YouTube Kit (Chapters &amp; SEO)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Log Aktivitas Real-Time -->
+    <section class="panel log-panel" aria-label="Log Aktivitas Real-Time">
+      <div class="panel-header">
+        <h2>Log Aktivitas Real-Time</h2>
+        <button type="button" id="btn-clear-logs" class="btn btn-ghost">🧹 Bersihkan Log</button>
+      </div>
+      <div id="log-container" class="log-container" role="log" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Modal 1: Edit / Tambah Scene -->
+  <dialog id="dialog-scene" closedby="any" aria-labelledby="dialog-scene-title">
+    <form method="dialog" id="form-scene" class="modal-form">
+      <header class="modal-header">
+        <h1 id="dialog-scene-title">Edit Scene</h1>
+        <button type="submit" value="cancel" class="btn-icon" aria-label="Tutup dialog">✕</button>
+      </header>
+      <div class="modal-body">
+        <input type="hidden" id="edit-scene-index">
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Judul Scene (dipakai untuk nama file)</span>
+            <input type="text" id="edit-title" required autofocus>
+          </label>
+          <label class="field">
+            <span>Babak</span>
+            <input type="text" id="edit-act" placeholder="Babak 1">
+          </label>
+        </div>
+        <div class="form-grid-3">
+          <label class="field">
+            <span>Durasi Target (3–15 dtk)</span>
+            <input type="number" id="edit-duration" min="3" max="15" value="12" required>
+          </label>
+          <label class="field">
+            <span>Sambungan dari Scene Sebelumnya</span>
+            <select id="edit-transition">
+              <option value="cut">CUT (Pindah Sudut Kamera)</option>
+              <option value="last-frame">ESTAFET (Last Frame → Start Frame)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Gerakan Kamera</span>
+            <input type="text" id="edit-camera" placeholder="Medium Shot -> Slow Push-In">
+          </label>
+        </div>
+        <label class="field">
+          <span>Karakter &amp; Lokasi / Ingredients (pisahkan koma)</span>
+          <input type="text" id="edit-ingredients" placeholder="Bima, Ibu, LOC_RUANG_TAMU">
+        </label>
+        <label class="field">
+          <span>Ringkasan Dialog Bahasa Indonesia</span>
+          <textarea id="edit-dialogue" rows="2"></textarea>
+        </label>
+        <label class="field">
+          <span>Prompt Detail Google Flow (Voice, Setting, Waktu, Ekspresi, Kamera, Aksi, Dialog)</span>
+          <textarea id="edit-prompt" rows="6" required></textarea>
+          <small id="edit-prompt-count" class="hint-text">0 karakter</small>
+        </label>
+      </div>
+      <footer class="modal-footer">
+        <button type="submit" value="cancel" class="btn btn-ghost">Batal</button>
+        <button type="submit" value="save" class="btn btn-primary">💾 Simpan Perubahan</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal 2: Import CSV / JSON -->
+  <dialog id="dialog-import" closedby="any" aria-labelledby="dialog-import-title">
+    <form method="dialog" id="form-import" class="modal-form">
+      <header class="modal-header">
+        <h1 id="dialog-import-title">Import Daftar Scene (CSV atau JSON)</h1>
+        <button type="submit" value="cancel" class="btn-icon" aria-label="Tutup dialog">✕</button>
+      </header>
+      <div class="modal-body">
+        <label class="field">
+          <span>Pilih File (.json atau .csv)</span>
+          <input type="file" id="import-file-input" accept=".json,.csv,text/csv,application/json">
+        </label>
+        <label class="field">
+          <span>Atau tempel teks CSV / JSON di sini</span>
+          <textarea id="import-text" rows="8" placeholder="title,act,durationSec,transitionFromPrev,camera,ingredients,dialogue,prompt"></textarea>
+          <small class="hint-text">Kolom CSV yang didukung: <code>title, act, durationSec, transitionFromPrev (cut/last-frame), camera, ingredients, dialogue, prompt</code></small>
+        </label>
+      </div>
+      <footer class="modal-footer">
+        <button type="submit" value="cancel" class="btn btn-ghost">Batal</button>
+        <button type="submit" value="import" class="btn btn-primary">📥 Impor Scene</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal 3: Kalibrasi Selector & Hasil Pemindaian UI Google Flow -->
+  <dialog id="dialog-selectors" closedby="any" aria-labelledby="dialog-selectors-title">
+    <form method="dialog" id="form-selectors" class="modal-form modal-wide">
+      <header class="modal-header">
+        <h1 id="dialog-selectors-title">Kalibrasi Selector UI Google Flow</h1>
+        <button type="submit" value="cancel" class="btn-icon" aria-label="Tutup dialog">✕</button>
+      </header>
+      <div class="modal-body">
+        <div id="inspect-preview-box" class="inspect-preview" hidden>
+          <p id="inspect-meta" class="hint-text"></p>
+          <img id="inspect-img" alt="Screenshot hasil pemindaian halaman Google Flow">
+        </div>
+        <label class="field">
+          <span>Konfigurasi <code>data/selectors.json</code> (diperbarui otomatis saat Anda klik "Pindai UI")</span>
+          <textarea id="selectors-json-editor" rows="12" spellcheck="false"></textarea>
+        </label>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" id="btn-reinspect-modal" class="btn btn-secondary">🔍 Pindai Ulang Sekarang</button>
+        <button type="submit" value="cancel" class="btn btn-ghost">Tutup</button>
+        <button type="submit" value="save" class="btn btn-primary">💾 Simpan Selector</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

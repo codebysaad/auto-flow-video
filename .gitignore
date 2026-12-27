@@ -1,0 +1,14 @@
+# Dependency & build
+node_modules/
+dist/
+build/
+remotion-studio/node_modules/
+
+# File rahasia / environment
+.env
+.env.local
+
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+.vscode/

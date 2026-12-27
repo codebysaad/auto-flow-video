@@ -1,0 +1,10 @@
+{
+   "app_description": {
+      "description": "Sovelluksen kuvaus",
+      "message": "Pääsy mille tahansa verkkosivustolle, suoratoisto ilman rajoituksia ja turvallisuus - nopea ja ilmainen VPN"
+   },
+   "app_name": {
+      "description": "Sovelluksen nimi",
+      "message": "Ilmainen VPN Chromelle ja mainosten esto - Planet VPN"
+   }
+}

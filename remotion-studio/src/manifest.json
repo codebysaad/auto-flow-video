@@ -1,0 +1,20 @@
+{
+  "projectTitle": "Pahlawan Super di Rumah Bima",
+  "projectSubtitle": "Kisah Hangat Berbakti kepada Ayah & Ibu",
+  "fps": 24,
+  "introFrames": 96,
+  "outroFrames": 144,
+  "transitionFrames": 12,
+  "enableIntro": true,
+  "enableOutro": true,
+  "enableSubtitles": true,
+  "enableChapterBadges": true,
+  "enableSfx": true,
+  "clips": [],
+  "lessons": [
+    "1. Selalu bicara lembut dan sopan kepada orang tua",
+    "2. Bantu pekerjaan kecil di rumah dengan hati gembira",
+    "3. Selalu doakan Ayah & Ibu setiap hari"
+  ],
+  "closingNote": "Yuk peluk Ayah & Ibu hari ini ya!"
+}

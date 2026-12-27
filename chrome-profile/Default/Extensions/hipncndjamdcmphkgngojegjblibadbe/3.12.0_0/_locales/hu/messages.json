@@ -1,0 +1,10 @@
+{
+   "app_description": {
+      "description": "Az alkalmazás leírása",
+      "message": "Hozzáférés bármely weboldalhoz, korlátlan streamelés és biztonság – gyors és ingyenes VPN"
+   },
+   "app_name": {
+      "description": "Az alkalmazás neve",
+      "message": "Ingyenes VPN Chrome-hoz és hirdetésblokkoló - Planet VPN"
+   }
+}

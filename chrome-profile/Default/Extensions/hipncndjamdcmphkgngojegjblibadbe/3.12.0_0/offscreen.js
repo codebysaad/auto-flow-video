@@ -1,0 +1,1 @@
+(function(){var e=new Worker(`offscreen-worker.js`);chrome.runtime.onMessage.addListener(t=>{if(t.target!==`offscreen`)return!1;switch(t.type){case`triggerAuth`:e.postMessage(t.data);break;default:return!1}})})();

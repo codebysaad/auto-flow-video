@@ -1,0 +1,10 @@
+{
+   "app_description": {
+      "description": "La description de l'application",
+      "message": "VPN gratuit approuvé par 10M+ utilisateurs. Protégez votre vie privée avec ce VPN : masquer l'IP, bloquer les pubs, aucun journal"
+   },
+   "app_name": {
+      "description": "Le nom de l'application",
+      "message": "Proxy VPN gratuit et bloqueur de publicité pour Chrome - Planet VPN"
+   }
+}

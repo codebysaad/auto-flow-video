@@ -1,0 +1,70 @@
+{
+  "calibratedAt": "2026-12-08T07:05:00.000Z",
+  "notes": "Terkalibrasi bilingual (English & Indonesian) untuk mendukung pergantian akun Google Flow.",
+  "promptInput": [
+    "div[aria-label=\"Apa yang ingin Anda buat?\"]",
+    "div[aria-label=\"What do you want to create?\"]",
+    "[contenteditable=\"true\"][role=\"textbox\"]",
+    "textarea[placeholder*=\"prompt\" i]",
+    "textarea"
+  ],
+  "generateButton": [
+    "button[aria-label=\"Mulai pembuatan\"]",
+    "button[aria-label=\"Start generation\"]",
+    "button[type=\"submit\"][aria-label*=\"pembuatan\" i]",
+    "button[type=\"submit\"][aria-label*=\"generation\" i]",
+    "button[type=\"submit\"]:has-text(\"arrow_forward\")",
+    "button[type=\"submit\"]"
+  ],
+  "settingsButton": [
+    "button[aria-label=\"Pemicu setelan\"]",
+    "button[aria-label=\"Settings trigger\"]",
+    "button[aria-label*=\"Pemicu setelan\" i]",
+    "button[aria-label*=\"Settings trigger\" i]"
+  ],
+  "flowAgentToggle": [
+    "button[aria-label=\"Agen Flow\"]",
+    "button[aria-label=\"Flow Agent\"]"
+  ],
+  "addIngredientsButton": [
+    "button[aria-label=\"Tambahkan bahan ke kotak perintah\"]",
+    "button[aria-label=\"Add ingredients to the prompt box\"]"
+  ],
+  "settingsPopover": [
+    ".cdk-overlay-pane",
+    "[role=\"dialog\"]",
+    "[role=\"menu\"]",
+    "[data-radix-popper-content-wrapper]"
+  ],
+  "startFrameFileInput": [
+    "input[type=\"file\"][accept*=\"image\" i]",
+    "input[type=\"file\"]"
+  ],
+  "startFrameTrigger": [
+    "button[aria-label=\"Tambahkan bahan ke kotak perintah\"]",
+    "button[aria-label=\"Add ingredients to the prompt box\"]",
+    "button[aria-label*=\"Start frame\" i]",
+    "button[aria-label*=\"First frame\" i]",
+    "button:has-text(\"Start\")",
+    "button:has-text(\"Add frame\")"
+  ],
+  "videoElements": [
+    "video[src]",
+    "video source[src]",
+    "video"
+  ],
+  "downloadButton": [
+    "button[aria-label*=\"Download\" i]",
+    "button[aria-label*=\"Unduh\" i]",
+    "a[download]",
+    "[role=\"menuitem\"]:has-text(\"Download\")",
+    "[role=\"menuitem\"]:has-text(\"Unduh\")",
+    "button:has-text(\"Download\")",
+    "button:has-text(\"Unduh\")"
+  ],
+  "moreOptionsOnCard": [
+    "button[aria-label*=\"More\" i]",
+    "button[aria-label*=\"Opsi lainnya\" i]",
+    "button[aria-label*=\"Menu\" i]"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+   "app_description": {
+      "description": "Die Beschreibung der Anwendung",
+      "message": "Kostenloses VPN - von 10M+ Nutzern vertraut. Schützen Sie Ihre Privatsphäre mit VPN: IP verbergen, Werbung blockieren, keine Logs"
+   },
+   "app_name": {
+      "description": "Der Name der Anwendung",
+      "message": "Kostenloses VPN für Chrome & Werbeblocker - Planet VPN"
+   }
+}

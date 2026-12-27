@@ -1,0 +1,10 @@
+{
+   "app_description": {
+      "description": "Uygulamanın tanımı",
+      "message": "Ücretsiz VPN, 10M+ kullanıcının güvendiği. Gizliliğinizi bu VPN ile koruyun: IP gizleme, reklam engelleme, Kill Switch, kayıt yok"
+   },
+   "app_name": {
+      "description": "Uygulamanın adı",
+      "message": "Chrome için Ücretsiz VPN Proxy ve reklam engelleyici - Planet VPN"
+   }
+}

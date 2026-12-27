@@ -1,0 +1,1 @@
+(function(){onmessage=e=>{fetch(e.data).then(()=>{}).catch(e=>{})}})();
